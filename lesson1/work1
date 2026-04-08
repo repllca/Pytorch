@@ -1,0 +1,57 @@
+import torch
+import numpy as np
+#テンソルとは→特殊なデータ構造で、配列や行列によく似ている。
+#モデルの入力と出力、パラメータの表現で使用する
+data = [[1,2],[3,4]]
+x_data = torch.tensor(data)
+
+np_array = np.array(data)
+x_np = torch.from_numpy(np_array)
+
+
+x_ones = torch.ones_like(x_data) # x_dataの特性（プロパティ）を維持
+print(f"Ones Tensor: \n {x_ones} \n")
+
+x_rand = torch.rand_like(x_data, dtype=torch.float) # x_dataのdatatypeを上書き更新
+print(f"Random Tensor: \n {x_rand} \n")
+
+
+shape = (2,3,)
+rand_tensor = torch.rand(shape)
+ones_tensor = torch.ones(shape)
+print("ランダムなtensor",rand_tensor)
+
+print("１が入ってるなtensor",ones_tensor)
+
+#テンソルの属性について
+print("テンソルの属性について")
+tensor = torch.rand(3,4)
+print(tensor. shape)
+print(tensor. device)
+print(tensor. dtype)
+
+#GPUでの計算
+if torch.cuda.is_available():
+    tensor = tensor.to("cuda")
+
+print(tensor. device)
+
+
+#インプレース操作
+print(tensor)
+tensor.add_(4)
+print("すべてに足し算　※演算履歴が来てしまうため、微分などを使用する際は注意")
+print(tensor)
+
+
+#CPU上のテンソルとnumpy arraysは同じメモリを共有することができる
+t = torch.ones(6)
+print(t)
+
+n = t.numpy()
+print(n)
+
+#tしか変更していないが、nも変わっている
+t.add_(1)
+print(t)
+print(n)
